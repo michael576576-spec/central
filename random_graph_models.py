@@ -50,8 +50,11 @@ def er_gnm(N: int, M: int, seed: int | None = None) -> nx.Graph:
 
 
 def er_gnp(N: int, p: float, seed: int | None = None) -> nx.Graph:
-    """Connect each pair independently with probability p (G(N, p))."""
-    return nx.erdos_renyi_graph(N, p, seed=seed)
+    """G(N,p) using geometric edge skipping (expected O(N + M) work).
+
+    Same probability law as erdos_renyi_graph; seeded graph realizations differ.
+    """
+    return nx.fast_gnp_random_graph(N, p, seed=seed)
 
 
 # ─────────────────────────────────────────────

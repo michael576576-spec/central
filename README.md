@@ -37,7 +37,6 @@ Entry point: `batch_experiment.run_model_sample_grid()`. The script combines rea
 ## Simulation-free threshold comparison
 
 ```bash
-python -B -m unittest test_spectral_thresholds -v
 python -B compare_spectral_thresholds.py --samples 500 --seeds 42 43 44
 ```
 
@@ -47,10 +46,10 @@ python -B compare_spectral_thresholds.py --samples 500 --seeds 42 43 44
 - `normal_gnp_proxy`: threshold `(n-1)*p + 1-p + norm.isf(alpha)*sqrt(2*p*(1-p))`,
   where `p=m/binom(n,2)`. This is a dense-GNP asymptotic approximation used as an
   **unvalidated heuristic for GNM**, especially at small sizes / constant mean degree.
-- `gnm_degree_bound`: the smallest integer `r` satisfying
-  `n*hypergeom.sf(r-1, binom(n,2), n-1, m) <= alpha` gives threshold `r-1`.
-  Since `rho <= maximum_degree`, the union bound guarantees GNM false rejection
-  probability at most `alpha` in exact arithmetic. It can be very conservative.
+- `normal_gnp_first_order`: the same normal threshold with the `+(1-p)` center
+  correction removed, retaining variance `2*p*(1-p)` for the ablation experiment.
+
+The default analytic method is `normal_gnp_proxy`.
 
 Both methods reject for `observed > threshold` with a conservative numerical
 tolerance. Empty and complete null ensembles are handled explicitly. They return
@@ -104,5 +103,4 @@ comparison, with source hashes recorded. Corrected decisions and observed spectr
 are checked against the source; calibration uses paired identical null graphs.
 Results and a report are saved in `experiment_results/normal_second_order_ablation/`.
 This ablates the approximate second-order mean correction, not the underlying
-graph's structural contribution to the exact eigenvalue. The original comparison
-script's default analytic methods remain unchanged.
+graph's structural contribution to the exact eigenvalue.

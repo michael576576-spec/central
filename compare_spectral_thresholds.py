@@ -78,10 +78,7 @@ def write_report(out):
             table(pd.concat(per_seed)[["graph_seed", "method", "TP", "FP", "TN", "FN", "precision", "recall", "F1"]]), "",
             "## Interpretation and timing", "",
             "normal_gnp_proxy substitutes observed density into a dense-GNP asymptotic threshold. "
-            "Its finite-sample calibration is not guaranteed for either model, especially in the sparse regime. "
-            + ("gnm_degree_bound uses rho <= maximum degree and a hypergeometric union bound; "
-               "it controls GNM size in exact arithmetic but can sacrifice substantial power."
-               if "gnm_degree_bound" in detail.method.values else ""), "",
+            "Its finite-sample calibration is not guaranteed for either model, especially in the sparse regime.", "",
             config["timing"], "",
             "Every method recomputes the observed spectral radius. Analytic repetitions are not "
             "summed into inference time. MC resamples all null graphs separately for each input. "
@@ -214,7 +211,7 @@ if __name__ == "__main__":
     parser.add_argument("--timing-repeats", type=int, default=3)
     parser.add_argument("--mc-models", nargs="+", choices=("gnm", "gnp"), default=["gnm"])
     parser.add_argument("--analytic-methods", nargs="+", choices=METHODS,
-                        default=["normal_gnp_proxy", "gnm_degree_bound"])
+                        default=["normal_gnp_proxy"])
     parser.add_argument("--calibration-models", nargs="+", choices=("gnm", "gnp"), default=["gnm"])
     parser.add_argument("--calibration-graphs", type=int, default=1000)
     parser.add_argument("--calibration-seed", type=int, default=20261211)
